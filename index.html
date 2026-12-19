@@ -535,7 +535,6 @@
     cursor: pointer;
   }
 
-  /* In-App Cyber Alert Banner */
   .cyber-toast {
     display: none;
     position: fixed;
@@ -579,7 +578,6 @@
 </head>
 <body>
 
-<!-- In-App Alert Toast -->
 <div class="cyber-toast" id="cyberToast">
   <h4 id="toastTitle">KALAH // SYSTEM ALERT</h4>
   <p id="toastMsg"></p>
@@ -669,7 +667,6 @@
 </div>
 
 <script>
-  // --- DEFAULT API KEY EMBEDDED ---
   const DEFAULT_API_KEY = "AQ.Ab8RN6Je0cQodjjId2hL45l1H_Qd01t7GQ-zH3NJxeOd-VuXDQ";
   let geminiApiKey = localStorage.getItem('kalah_gemini_key') || DEFAULT_API_KEY;
 
@@ -689,7 +686,6 @@
     return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   }
 
-  // --- NOTIFICATION & ALARM SYSTEM (06:00 AM & 10:00 PM) ---
   function playAlertBeep() {
     try {
       const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -709,12 +705,10 @@
 
   function showCyberNotification(title, bodyText) {
     playAlertBeep();
-    // Show inside app
     document.getElementById('toastTitle').innerText = title;
     document.getElementById('toastMsg').innerText = bodyText;
     document.getElementById('cyberToast').style.display = 'block';
 
-    // Show system browser notification if granted
     if ("Notification" in window && Notification.permission === "granted") {
       new Notification(title, { body: bodyText });
     }
@@ -739,14 +733,12 @@
     });
   }
 
-  // Check time every 15 seconds for 6:00 AM and 10:00 PM
   setInterval(() => {
     const now = new Date();
     const h = now.getHours();
     const m = now.getMinutes();
     const todayKey = getDateStr(0);
 
-    // 6:00 AM Trigger
     if (h === 6 && m === 0) {
       const morningFlag = `notified_6am_${todayKey}`;
       if (!localStorage.getItem(morningFlag)) {
@@ -755,7 +747,6 @@
       }
     }
 
-    // 10:00 PM (22:00) Trigger
     if (h === 22 && m === 0) {
       const nightFlag = `notified_10pm_${todayKey}`;
       if (!localStorage.getItem(nightFlag)) {
@@ -769,7 +760,6 @@
     document.getElementById('notifyBtn').innerText = "NOTIFY ON ✅";
   }
 
-  // --- TIMER FUNCTIONS ---
   function formatTime(sec) {
     const h = String(Math.floor(sec / 3600)).padStart(2, '0');
     const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
@@ -850,7 +840,6 @@
     }
   }
 
-  // --- CHART.JS MONTHLY GRAPH ---
   let progressChart;
 
   function getMonthData() {
@@ -947,7 +936,6 @@
     progressChart.update();
   }
 
-  // --- TO DO LIST ---
   function renderTodos() {
     const list = document.getElementById('todoList');
     list.innerHTML = '';
@@ -992,7 +980,6 @@
     renderTodos();
   }
 
-  // --- AI CHAT & LIVE DATA ---
   function toggleChat() {
     const modal = document.getElementById('aiModal');
     modal.classList.toggle('open');
@@ -1078,7 +1065,6 @@ Analyze this live data and answer Kalah's message: "${userMsg}"
     return id;
   }
 
-  // Initialize App
   updateTodayDisplay();
   initChart();
   renderTodos();
